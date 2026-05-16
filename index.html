@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC CGL PARMAR SIR BIOLOGY Practice</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:20px;
+  background:#dc2626;
+  font-size:26px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* GRID */
+.container{
+  width:95%;
+  margin:auto;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  border-radius:15px;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.4);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  background:#1f2937;
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+
+/* CONTENT */
+.content{
+  padding:15px;
+}
+
+.content h3{
+  margin:10px 0;
+  font-size:22px;
+}
+
+.chapter-name{
+  color:#facc15;
+  font-size:16px;
+  font-weight:bold;
+  min-height:40px;
+}
+
+/* BUTTON */
+button{
+  margin-top:15px;
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  background:#2563eb;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#1d4ed8;
+  transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+SSC CGL (BIOLOGY)
+</div>
+
+<div class="container" id="Chapters"></div>
+
+<script>
+
+let container = document.getElementById("Chapters");
+
+// Chapter Data
+let chapters = [
+
+  {
+    name:"CELL",
+    image:"images/cell.jpg"
+  },
+
+  {
+    name:"PLANT TISSUE",
+    image:"images/plant-tissue.jpg"
+  },
+
+  {
+    name:"ANIMAL TISSUE",
+    image:"images/animal-tissue.jpg"
+  },
+
+  {
+    name:"PLANT KINGDOM",
+    image:"images/plant-kingdom.jpg"
+  },
+
+  {
+    name:"ANIMAL KINGDOM",
+    image:"images/animal-kingdom.jpg"
+  },
+
+  {
+    name:"NERVOUS SYSTEM",
+    image:"images/nervous-system.jpg"
+  },
+
+  {
+    name:"HORMONES & MOVEMENTS IN PLANTS",
+    image:"images/hormones.jpg"
+  },
+
+  {
+    name:"REPRODUCTION",
+    image:"images/reproduction.jpg"
+  },
+
+  {
+    name:"DIGESTIVE & RESPIRATORY SYSTEM",
+    image:"images/digestive.jpg"
+  },
+
+  {
+    name:"CIRCULATORY & EXCRETORY SYSTEM",
+    image:"images/circulatory.jpg"
+  },
+
+  {
+    name:"DISEASES",
+    image:"images/diseases.jpg"
+  },
+
+  {
+    name:"NUTRITION",
+    image:"images/nutrition.jpg"
+  },
+
+  {
+    name:"GENETICS & SKELETAL SYSTEM",
+    image:"images/genetics.jpg"
+  }
+
+];
+
+// Auto Generate Cards
+for(let i = 0; i < chapters.length; i++){
+
+  let card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+
+    <img src="${chapters[i].image}" alt="${chapters[i].name}">
+
+    <div class="content">
+
+      <h3>CHAPTER ${i+1}</h3>
+
+      <div class="chapter-name">
+        ${chapters[i].name}
+      </div>
+
+      <button onclick="startTest(${i+1})">
+        Start Test
+      </button>
+
+    </div>
+  `;
+
+  container.appendChild(card);
+}
+
+// Open Test Folder
+function startTest(n){
+  window.location.href = "Test" + n + "/index.html";
+}
+
+</script>
+
+</body>
+</html>
